@@ -1,6 +1,7 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from . import views
+from . import frontend_views
 
 # Create a router and register viewsets
 router = DefaultRouter()
@@ -21,6 +22,13 @@ urlpatterns = [
 
     # SEO: dynamic sitemap (proxied to /sitemap.xml on the frontend domain)
     path('sitemap.xml', views.sitemap_view, name='sitemap'),
+
+    # SEO: server-rendered pages proxied under fdkbois.com (see vercel.json)
+    path('blog', frontend_views.blog_list, name='blog_list'),
+    path('blog/', frontend_views.blog_list),
+    path('blog/<slug:slug>', frontend_views.blog_detail, name='blog_detail'),
+    path('blog/<slug:slug>/', frontend_views.blog_detail),
+    path('project.html', frontend_views.project_detail, name='project_detail'),
 
     # Authentication
     path('login/', views.login_view, name='login'),

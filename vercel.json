@@ -3,6 +3,18 @@
     {
       "source": "/sitemap.xml",
       "destination": "https://carefree-heart-production-ec3a.up.railway.app/sitemap.xml"
+    },
+    {
+      "source": "/blog",
+      "destination": "https://carefree-heart-production-ec3a.up.railway.app/blog"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "https://carefree-heart-production-ec3a.up.railway.app/blog/:path*"
+    },
+    {
+      "source": "/project.html",
+      "destination": "https://carefree-heart-production-ec3a.up.railway.app/project.html"
     }
   ]
 }

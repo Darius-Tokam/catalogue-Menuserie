@@ -1,0 +1,85 @@
+{% extends "portfolio/blog_base.html" %}
+
+{% block extrahead %}
+    <meta name="description" content="{{ meta_description }}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ canonical }}">
+    <link rel="alternate" hreflang="fr" href="{{ domain }}/blog">
+    <link rel="alternate" hreflang="en" href="{{ domain }}/blog?lang=en">
+    <link rel="alternate" hreflang="x-default" href="{{ domain }}/blog">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ meta_description }}">
+    <meta property="og:site_name" content="DKBOIS">
+    <meta property="og:locale" content="{% if lang == 'en' %}en_US{% else %}fr_CM{% endif %}">
+{% endblock %}
+
+{% block content %}
+<section class="container mx-auto px-6 max-w-7xl py-16">
+    <div class="max-w-3xl mb-14">
+        <span class="block text-xs text-oak uppercase tracking-widest mb-3">DKBOIS</span>
+        <h1 class="font-serif text-4xl md:text-5xl font-bold text-walnut mb-4">{{ ui.blog_heading }}</h1>
+        <p class="text-walnut/70 text-lg">{{ ui.blog_intro }}</p>
+        {% if category %}
+        <p class="mt-4 text-sm text-walnut/60">{{ ui.blog_filtered }} <span class="font-serif text-oak">{{ category }}</span>
+            <a href="/blog?lang={{ lang }}" class="ml-2 underline hover:text-oak">{{ ui.blog_clear_filter }}</a>
+        </p>
+        {% endif %}
+    </div>
+
+    {% if posts %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for post in posts %}
+        <article class="group bg-white border border-oak/10 rounded-sm overflow-hidden flex flex-col hover:shadow-lg transition-shadow duration-300">
+            <a href="/blog/{{ post.slug }}?lang={{ lang }}" class="block aspect-[16/10] overflow-hidden bg-maple/40">
+                {% if post.cover_image %}
+                <img src="{{ post.cover_image }}" alt="{{ post.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                {% else %}
+                <span class="w-full h-full flex items-center justify-center text-oak/40"><i data-lucide="image" class="w-10 h-10"></i></span>
+                {% endif %}
+            </a>
+            <div class="p-6 flex flex-col flex-grow">
+                {% if post.category %}
+                <a href="/blog?category={{ post.category_slug }}&lang={{ lang }}" class="text-xs text-oak uppercase tracking-widest mb-2 hover:text-gold">{{ post.category }}</a>
+                {% endif %}
+                <h2 class="font-serif text-xl font-bold text-walnut mb-3 leading-snug">
+                    <a href="/blog/{{ post.slug }}?lang={{ lang }}" class="hover:text-oak transition-colors">{{ post.title }}</a>
+                </h2>
+                <p class="text-walnut/70 text-sm leading-relaxed mb-5 flex-grow">{{ post.excerpt }}</p>
+                <div class="flex items-center justify-between text-xs text-walnut/50 mt-auto pt-4 border-t border-oak/10">
+                    <span>{{ post.author }}</span>
+                    <span class="flex items-center gap-3">
+                        {% if post.published_display %}<span>{{ post.published_display }}</span>{% endif %}
+                        {% if post.reading_time %}<span>{{ post.reading_time }} {{ ui.min_read }}</span>{% endif %}
+                    </span>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+    {% if has_prev or has_next %}
+    <nav class="flex items-center justify-between mt-16 pt-8 border-t border-oak/10">
+        {% if has_prev %}
+        <a href="{{ prev_url }}" class="inline-flex items-center gap-2 text-oak hover:text-gold font-serif transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> {{ ui.prev }}
+        </a>
+        {% else %}<span></span>{% endif %}
+        {% if has_next %}
+        <a href="{{ next_url }}" class="inline-flex items-center gap-2 text-oak hover:text-gold font-serif transition-colors">
+            {{ ui.next }} <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        {% else %}<span></span>{% endif %}
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <div class="text-center py-24 border border-dashed border-oak/20 rounded-sm">
+        <i data-lucide="pen-tool" class="w-12 h-12 text-oak/30 mx-auto mb-4"></i>
+        <p class="font-serif text-2xl text-walnut/70">{{ ui.blog_empty }}</p>
+        <p class="text-walnut/50 mt-2">{{ ui.blog_empty_sub }}</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

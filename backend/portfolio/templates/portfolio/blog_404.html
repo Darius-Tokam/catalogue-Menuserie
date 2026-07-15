@@ -1,0 +1,16 @@
+{% extends "portfolio/blog_base.html" %}
+
+{% block extrahead %}
+    <meta name="robots" content="noindex, follow">
+{% endblock %}
+
+{% block content %}
+<section class="container mx-auto px-6 max-w-3xl py-28 text-center">
+    <span class="block font-serif text-7xl font-bold text-oak/30 mb-4">404</span>
+    <h1 class="font-serif text-3xl md:text-4xl font-bold text-walnut mb-4">{{ ui.notfound_title }}</h1>
+    <p class="text-walnut/70 text-lg mb-10">{{ ui.notfound_body }}</p>
+    <a href="/blog?lang={{ lang }}" class="inline-flex items-center gap-2 bg-oak text-white px-7 py-3 rounded-sm font-serif hover:bg-gold transition-colors">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> {{ ui.back_to_blog }}
+    </a>
+</section>
+{% endblock %}

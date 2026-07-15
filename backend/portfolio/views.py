@@ -12,8 +12,10 @@ from rest_framework.permissions import AllowAny, IsAdminUser
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters
 import os
+from datetime import datetime
 from pathlib import Path
 
+from . import gridar
 from .models import (
     Project, Service, Testimonial, TeamMember,
     TimelineEvent, CompanyValue, FAQ, ContactSubmission
@@ -432,6 +434,32 @@ def upload_image(request):
         )
 
 
+def _iso_to_date(value, fallback):
+    """Parse an ISO date/datetime string to 'YYYY-MM-DD'; fallback datetime on failure."""
+    if value:
+        try:
+            return datetime.fromisoformat(str(value).replace('Z', '+00:00')).strftime('%Y-%m-%d')
+        except (ValueError, TypeError):
+            try:
+                return datetime.strptime(str(value)[:10], '%Y-%m-%d').strftime('%Y-%m-%d')
+            except ValueError:
+                pass
+    return fallback.strftime('%Y-%m-%d')
+
+
+def _all_blog_posts():
+    """Collect every published Gridar post across pages (all languages). Safe on error."""
+    posts = []
+    page = 1
+    while page <= 50:  # hard cap: never loop forever on a misbehaving upstream
+        data = gridar.get_posts(page=page, page_size=50, language=None)
+        posts.extend(data.get('results', []))
+        if not data.get('next'):
+            break
+        page += 1
+    return posts
+
+
 # Static frontend pages: (path, changefreq, priority).
 # path '' is the homepage. These mirror the real .html files at the site root.
 SITEMAP_STATIC_PAGES = [
@@ -487,8 +515,11 @@ def sitemap_view(request):
         sep = '&' if '?' in path else '?'
         return {
             'loc': base,
-            'loc_fr': f"{base}{sep}lang=fr",
-            'loc_en': f"{base}{sep}lang=en",
+            'alternates': [
+                {'lang': 'fr', 'href': f"{base}{sep}lang=fr"},
+                {'lang': 'en', 'href': f"{base}{sep}lang=en"},
+                {'lang': 'x-default', 'href': base},
+            ],
             'lastmod': lastmod.strftime('%Y-%m-%d'),
             'changefreq': changefreq,
             'priority': priority,
@@ -506,6 +537,26 @@ def sitemap_view(request):
             'monthly',
             '0.7',
         ))
+
+    # Blog: the /blog list plus every Gridar post. Each post is a single-language
+    # document with its own slug, so its hreflang is just its own language.
+    urls.append(build_entry('blog', site_lastmod, 'weekly', '0.8'))
+    for post in _all_blog_posts():
+        slug = post.get('slug')
+        if not slug:
+            continue
+        loc = f"{frontend}/blog/{slug}"
+        post_lang = post.get('language') if post.get('language') in ('fr', 'en') else 'fr'
+        urls.append({
+            'loc': loc,
+            'alternates': [
+                {'lang': post_lang, 'href': loc},
+                {'lang': 'x-default', 'href': loc},
+            ],
+            'lastmod': _iso_to_date(post.get('updated_at') or post.get('published_at'), now),
+            'changefreq': 'monthly',
+            'priority': '0.6',
+        })
 
     return render(
         request,

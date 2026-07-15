@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ meta_description }}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ canonical }}">
+    <link rel="icon" type="image/png" href="/image/logoFK.png">
+    {% for alt in hreflang %}
+    <link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.url }}">
+    {% endfor %}
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:title" content="{{ p.title }}">
+    <meta property="og:description" content="{{ meta_description }}">
+    <meta property="og:site_name" content="DKBOIS">
+    {% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: {
+            colors: { oak: '#8B4513', walnut: '#3E2723', maple: '#F5DEB3', offwhite: '#FAF9F6', forest: '#2F5233', gold: '#D4AF37' },
+            fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['"Lato"', 'sans-serif'] }
+        } } }
+    </script>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script type="application/ld+json">{{ jsonld_breadcrumb|safe }}</script>
+    <script type="application/ld+json">{{ jsonld_creative|safe }}</script>
+</head>
+<body class="bg-offwhite text-walnut font-sans antialiased">
+
+    <header id="navbar" class="fixed w-full top-0 z-50 bg-offwhite/95 backdrop-blur-sm border-b border-oak/10">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="/index.html?lang={{ lang }}" class="flex items-center gap-3">
+                <img src="/image/Création sans titre.svg" alt="DKBOIS - Menuiserie et Ébénisterie à Yaoundé" class="h-24 w-auto object-contain">
+            </a>
+            <a href="/portfolio.html?lang={{ lang }}" class="flex items-center gap-2 text-oak hover:text-gold transition-colors font-serif text-sm tracking-widest uppercase">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i><span>{{ ui.p_back }}</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <div class="h-[60vh] w-full relative overflow-hidden mb-16 bg-walnut">
+            {% if p.cover %}<img src="{{ p.cover }}" alt="{{ p.title }}" class="w-full h-full object-cover">{% endif %}
+            <div class="absolute inset-0 bg-gradient-to-t from-walnut/70 to-transparent flex items-end p-6 md:p-12">
+                <div class="container mx-auto text-white">
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        {% for tag in p.tags %}<span class="bg-gold/90 text-walnut text-xs font-bold px-3 py-1 rounded-sm uppercase tracking-wider">{{ tag }}</span>{% endfor %}
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-serif font-bold mb-2">{{ p.title }}</h1>
+                    <p class="text-xl font-light max-w-2xl">{{ p.short_desc }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 pb-24">
+            <div class="flex flex-col lg:flex-row gap-12 lg:gap-20">
+                <div class="lg:w-2/3 space-y-12">
+                    <div>
+                        <h2 class="font-serif text-3xl text-walnut mb-4">{{ ui.p_details }}</h2>
+                        <p class="text-walnut/80 text-lg leading-relaxed whitespace-pre-line">{{ p.full_desc }}</p>
+                    </div>
+                    {% if p.challenge %}
+                    <div class="bg-white p-8 border border-oak/10 rounded-sm">
+                        <div class="flex items-center gap-3 mb-4 text-oak"><i data-lucide="target" class="w-6 h-6"></i><h2 class="font-serif font-bold text-xl">{{ ui.p_challenge }}</h2></div>
+                        <p class="text-walnut/70 whitespace-pre-line">{{ p.challenge }}</p>
+                    </div>
+                    {% endif %}
+                    {% if p.images %}
+                    <div>
+                        <h2 class="font-serif text-3xl text-walnut mb-6">{{ ui.p_gallery }}</h2>
+                        <div class="grid grid-cols-2 gap-4">
+                            {% for img in p.images %}
+                            <button type="button" class="relative aspect-[4/3] overflow-hidden rounded-sm cursor-pointer group block w-full" onclick="openLightbox('{{ img|escapejs }}')" aria-label="{{ ui.p_gallery }} {{ forloop.counter }}">
+                                <img src="{{ img }}" alt="{{ p.title }} - {{ forloop.counter }}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
+                            </button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <aside class="lg:w-1/3">
+                    <div class="bg-white p-8 border border-oak/10 rounded-sm sticky top-28">
+                        <h2 class="font-serif font-bold text-xl text-walnut mb-6 border-b border-oak/10 pb-4">{{ ui.p_sheet }}</h2>
+                        <div class="space-y-6">
+                            <div><span class="block text-xs text-oak uppercase tracking-widest mb-1">{{ ui.p_materials }}</span><span class="text-walnut font-serif text-lg">{{ p.material }}</span></div>
+                            <div><span class="block text-xs text-oak uppercase tracking-widest mb-1">{{ ui.p_duration }}</span><span class="text-walnut font-serif text-lg">{{ p.duration }}</span></div>
+                            <div><span class="block text-xs text-oak uppercase tracking-widest mb-1">{{ ui.p_location }}</span><span class="text-walnut font-serif text-lg">{{ p.location }}</span></div>
+                            <div><span class="block text-xs text-oak uppercase tracking-widest mb-1">{{ ui.p_finish }}</span><span class="text-walnut font-serif text-lg">{{ p.finish }}</span></div>
+                        </div>
+                        <div class="mt-10 pt-8 border-t border-oak/10">
+                            <a href="/contact.html?lang={{ lang }}" class="block w-full bg-oak text-white text-center py-3 font-serif hover:bg-gold transition-colors">{{ ui.p_cta }}</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <div id="lightbox" role="dialog" aria-modal="true" aria-label="{{ p.title }}" class="fixed inset-0 z-[60] bg-walnut/95 hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+            <button id="lightbox-close" aria-label="{% if lang == 'en' %}Close{% else %}Fermer{% endif %}" class="absolute top-4 right-4 text-white hover:text-gold"><i data-lucide="x" class="w-8 h-8"></i></button>
+            <img id="lightbox-img" src="" alt="" class="max-h-full max-w-full object-contain shadow-2xl">
+        </div>
+    </main>
+
+    <footer class="bg-white pt-20 border-t border-oak/10">
+        <div class="container mx-auto px-6 pb-12 max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+                <div class="space-y-6">
+                    <a href="/index.html?lang={{ lang }}" class="flex items-center gap-2 group">
+                        <img src="/image/Création sans titre.svg" alt="DKbois" class="h-24 w-auto object-contain">
+                    </a>
+                    <p class="text-walnut/70 text-sm leading-relaxed">{{ ui.footer_about }}</p>
+                </div>
+                <div>
+                    <h3 class="font-serif font-bold text-walnut mb-6">{{ ui.footer_links }}</h3>
+                    <ul class="space-y-3 text-sm text-walnut/80">
+                        {% for item in nav_links %}<li><a href="{{ item.href }}" class="hover:text-oak transition-colors">{{ item.label }}</a></li>{% endfor %}
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-serif font-bold text-walnut mb-6">{{ ui.footer_contact }}</h3>
+                    <ul class="space-y-4 text-sm text-walnut/80">
+                        <li class="flex gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-oak flex-shrink-0 mt-1"></i><span>Yaoundé, Quartier Mendong<br>Cameroun</span></li>
+                        <li class="flex gap-3"><i data-lucide="phone" class="w-5 h-5 text-oak flex-shrink-0 mt-1"></i><a href="tel:+237694469929" class="hover:text-gold transition-colors">+237 6 94 46 99 29</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-oak/10 mt-12 pt-8 text-xs text-walnut/60"><p>&copy; 2024 DKbois. {{ ui.footer_rights }}</p></div>
+        </div>
+    </footer>
+
+    <script>
+        window.openLightbox = function (src) {
+            var lb = document.getElementById('lightbox'), img = document.getElementById('lightbox-img');
+            img.src = src; lb.classList.remove('hidden');
+            setTimeout(function () { lb.classList.remove('opacity-0'); }, 10);
+            document.body.style.overflow = 'hidden';
+        };
+        (function () {
+            var lb = document.getElementById('lightbox'), close = document.getElementById('lightbox-close');
+            function hide() { lb.classList.add('opacity-0'); setTimeout(function () { lb.classList.add('hidden'); document.body.style.overflow = ''; }, 300); }
+            if (lb && close) {
+                close.addEventListener('click', hide);
+                lb.addEventListener('click', function (e) { if (e.target === lb) hide(); });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+            }
+            if (window.lucide) window.lucide.createIcons();
+        })();
+    </script>
+</body>
+</html>

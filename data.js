@@ -1,6 +1,6 @@
 export const translations = {
     fr: {
-        nav: { home: "Accueil", about: "À Propos", mathurin: "Mathurin Defehe", services: "Services", portfolio: "Réalisations", contact: "Contact" },
+        nav: { home: "Accueil", about: "À Propos", mathurin: "Mathurin Defehe", services: "Services", portfolio: "Réalisations", blog: "Blog", contact: "Contact" },
         hero: {
             title: "Menuiserie au Cameroun<br><span class='text-gold-contrast'>l'excellence du bois</span><br>depuis 20 ans",
             subtitle: "DKBOIS, votre menuisier-ébéniste à Yaoundé. Cuisines, dressings et mobilier sur mesure en bois noble. Atelier au quartier Mendong.",
@@ -146,7 +146,7 @@ export const translations = {
         }
     },
     en: {
-        nav: { home: "Home", about: "About", mathurin: "Mathurin Defehe", services: "Services", portfolio: "Portfolio", contact: "Contact" },
+        nav: { home: "Home", about: "About", mathurin: "Mathurin Defehe", services: "Services", portfolio: "Portfolio", blog: "Blog", contact: "Contact" },
         hero: {
             title: "Serving space<br><span class='text-gold-contrast'>and excellence</span><br>in wood",
             subtitle: "Excellence in Joinery and Cabinetmaking in Yaoundé | 20+ years of experience",

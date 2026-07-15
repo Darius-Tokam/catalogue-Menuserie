@@ -1,0 +1,133 @@
+{% load static %}<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link rel="icon" type="image/png" href="/image/logoFK.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        oak: '#8B4513', walnut: '#3E2723', maple: '#F5DEB3',
+                        offwhite: '#FAF9F6', forest: '#2F5233', gold: '#D4AF37',
+                        'gold-hover': '#bfa030', 'gold-contrast': '#C19F2E'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        /* styles.css forces a 44px touch target on every <a> under 768px, which
+           would turn inline article/breadcrumb links into blocks. Opt those out. */
+        @media (max-width: 768px) {
+            .prose a, nav[aria-label="breadcrumb"] a {
+                min-height: 0; min-width: 0; display: inline; align-items: initial;
+            }
+        }
+    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    {% block extrahead %}{% endblock %}
+</head>
+<body class="bg-offwhite text-walnut font-sans antialiased overflow-x-hidden selection:bg-gold selection:text-white">
+
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white shadow-sm border-b border-oak/10">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between max-w-7xl">
+            <a href="/index.html?lang={{ lang }}" class="flex items-center gap-3 group">
+                <img src="/image/Création sans titre.svg" alt="DKBOIS - Menuiserie et Ébénisterie à Yaoundé, Cameroun" class="h-24 w-auto object-contain group-hover:opacity-80 transition-opacity">
+            </a>
+
+            <nav class="hidden md:flex items-center gap-10">
+                {% for item in nav_links %}
+                <a href="{{ item.href }}" class="nav-link {% if item.active %}active{% endif %} text-sm font-medium uppercase tracking-wider hover:text-oak transition-colors">{{ item.label }}</a>
+                {% endfor %}
+            </nav>
+
+            <div class="hidden md:flex items-center gap-6">
+                <a href="{{ toggle_url }}" class="font-serif text-oak hover:text-gold transition-colors px-2 font-bold text-base">{{ alt_lang_label }}</a>
+                <a href="/contact.html?lang={{ lang }}" class="bg-gradient-to-r from-walnut to-oak text-white px-7 py-2.5 rounded-sm font-serif hover:brightness-110 hover:scale-105 transition-all duration-300">{{ ui.cta_quote }}</a>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-walnut p-2 focus:outline-none z-50 relative" aria-label="Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="fixed inset-0 bg-walnut z-[60] transform translate-x-full transition-transform duration-300 md:hidden flex flex-col">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-white/80 hover:text-white transition-colors p-2 focus:outline-none" aria-label="Fermer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+            <div class="flex flex-col items-center justify-center h-full space-y-8 text-white w-full overflow-y-auto">
+                {% for item in nav_links %}
+                <a href="{{ item.href }}" class="mobile-link text-2xl font-serif hover:text-gold transition-colors">{{ item.label }}</a>
+                {% endfor %}
+                <div class="flex items-center gap-4 mt-8 pt-8 border-t border-white/20 w-48 justify-center">
+                    <a href="{{ toggle_url }}" class="text-gold font-serif text-xl font-bold hover:text-white transition-colors">{{ alt_lang_label }}</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-white pt-20 border-t border-oak/10">
+        <div class="container mx-auto px-6 pb-12 max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+                <div class="space-y-6">
+                    <a href="/index.html?lang={{ lang }}" class="flex items-center gap-2 group">
+                        <img src="/image/Création sans titre.svg" alt="DKbois" class="h-24 w-auto object-contain group-hover:opacity-80 transition-all">
+                    </a>
+                    <p class="text-walnut/70 text-sm leading-relaxed">{{ ui.footer_about }}</p>
+                </div>
+                <div>
+                    <h3 class="font-serif font-bold text-walnut mb-6">{{ ui.footer_links }}</h3>
+                    <ul class="space-y-3 text-sm text-walnut/80">
+                        {% for item in nav_links %}
+                        <li><a href="{{ item.href }}" class="hover:text-oak transition-colors">{{ item.label }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-serif font-bold text-walnut mb-6">{{ ui.footer_contact }}</h3>
+                    <ul class="space-y-4 text-sm text-walnut/80">
+                        <li class="flex gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-oak flex-shrink-0 mt-1"></i><span>Yaoundé, Quartier Mendong<br>Cameroun</span></li>
+                        <li class="flex gap-3"><i data-lucide="phone" class="w-5 h-5 text-oak flex-shrink-0 mt-1"></i><a href="tel:+237694469929" class="hover:text-gold transition-colors">+237 6 94 46 99 29</a></li>
+                        <li class="flex gap-3"><i data-lucide="mail" class="w-5 h-5 text-oak flex-shrink-0 mt-1"></i><a href="mailto:defehekamdemfobhamathurin@gmail.com" class="hover:text-gold transition-colors break-all">defehekamdemfobhamathurin@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-oak/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-walnut/60">
+                <p>&copy; 2024 DKbois. {{ ui.footer_rights }}</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var open = document.getElementById('mobile-menu-btn');
+            var close = document.getElementById('close-menu-btn');
+            var menu = document.getElementById('mobile-menu');
+            if (open && close && menu) {
+                open.addEventListener('click', function () { menu.classList.remove('translate-x-full'); document.body.style.overflow = 'hidden'; });
+                close.addEventListener('click', function () { menu.classList.add('translate-x-full'); document.body.style.overflow = ''; });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menu.classList.add('translate-x-full'); document.body.style.overflow = ''; } });
+            }
+            if (window.lucide) window.lucide.createIcons();
+        })();
+    </script>
+</body>
+</html>

@@ -17,7 +17,7 @@ const updateLinkHrefs = () => {
     d.querySelectorAll('a[href]').forEach(link => {
         try {
             const url = new URL(link.href, window.location.origin);
-            if (url.hostname === window.location.hostname && url.pathname.endsWith('.html')) {
+            if (url.hostname === window.location.hostname && (url.pathname.endsWith('.html') || url.pathname === '/blog' || url.pathname.startsWith('/blog/'))) {
                 url.searchParams.set('lang', currentLang);
                 link.href = url.toString();
             }

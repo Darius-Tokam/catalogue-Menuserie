@@ -14,6 +14,7 @@ export function createNavbar(activePage = 'home') {
                 <a href="about.html" class="nav-link ${activePage === 'about' ? 'active' : ''} text-sm font-medium uppercase tracking-wider hover:text-oak transition-colors" data-i18n="nav.about">À Propos</a>
                 <a href="services.html" class="nav-link ${activePage === 'services' ? 'active' : ''} text-sm font-medium uppercase tracking-wider hover:text-oak transition-colors" data-i18n="nav.services">Services</a>
                 <a href="portfolio.html" class="nav-link ${activePage === 'portfolio' ? 'active' : ''} text-sm font-medium uppercase tracking-wider hover:text-oak transition-colors" data-i18n="nav.portfolio">Réalisations</a>
+                <a href="/blog" class="nav-link ${activePage === 'blog' ? 'active' : ''} text-sm font-medium uppercase tracking-wider hover:text-oak transition-colors" data-i18n="nav.blog">Blog</a>
                 <a href="contact.html" class="nav-link ${activePage === 'contact' ? 'active' : ''} text-sm font-medium uppercase tracking-wider hover:text-oak transition-colors" data-i18n="nav.contact">Contact</a>
             </nav>
 
@@ -38,6 +39,7 @@ export function createNavbar(activePage = 'home') {
                 <a href="about.html" class="mobile-link text-2xl font-serif hover:text-gold transition-colors" data-i18n="nav.about">À Propos</a>
                 <a href="services.html" class="mobile-link text-2xl font-serif hover:text-gold transition-colors" data-i18n="nav.services">Services</a>
                 <a href="portfolio.html" class="mobile-link text-2xl font-serif hover:text-gold transition-colors" data-i18n="nav.portfolio">Réalisations</a>
+                <a href="/blog" class="mobile-link text-2xl font-serif hover:text-gold transition-colors" data-i18n="nav.blog">Blog</a>
                 <a href="contact.html" class="mobile-link text-2xl font-serif hover:text-gold transition-colors" data-i18n="nav.contact">Contact</a>
                 
                 <div class="flex items-center gap-4 mt-8 pt-8 border-t border-white/20 w-48 justify-center">
