@@ -52,9 +52,20 @@ API-integrated pages (import [api-config.js](api-config.js)):
 - [index.html](index.html) + [main.js](main.js) — services, featured projects, testimonials
 - [admin.html](admin.html) + [admin.js](admin.js) — **standalone single-page admin app** that talks to the DRF endpoints (separate from Django's `/admin/`). Auth state is kept in `localStorage` under `adminToken`.
 
-The remaining pages ([about](about.html), [services](services.html), [portfolio](portfolio.html), [project](project.html), [contact](contact.html), [mathurin-defehe](mathurin-defehe.html)) currently read from [data.js](data.js) — migration to the API is ongoing. Check the file's imports before assuming which source it uses.
+The remaining static pages ([about](about.html), [services](services.html), [portfolio](portfolio.html), [contact](contact.html), [mathurin-defehe](mathurin-defehe.html)) currently read from [data.js](data.js) — migration to the API is ongoing. Check the file's imports before assuming which source it uses.
+
+**Project detail pages and the blog are NOT static** — they are server-rendered by Django and proxied through Vercel. `project.html` / `project.js` were removed. See **Server-rendered pages (SSR proxied via Vercel)** below.
 
 Shared chrome lives in [navbar-component.js](navbar-component.js) and [footer-component.js](footer-component.js) (re-exported via [components.js](components.js)).
+
+### Server-rendered pages (SSR proxied via Vercel)
+
+For SEO, two page types are rendered server-side by Django (real title/meta/canonical/OG/JSON-LD/content in the raw HTML, unlike the client-rendered static pages) and served under `fdkbois.com` via [vercel.json](vercel.json) `rewrites`. Vercel serves static files *before* rewrites, so any path handled by Django must NOT also exist as a static file at the repo root.
+
+- **Blog** `/blog` (list) and `/blog/<slug>` (article): content comes from the **Gridar** public API (`https://api.gridar.app`, site `11`, no auth), read-only. Client: [backend/portfolio/gridar.py](backend/portfolio/gridar.py) (stdlib `urllib`, 300s cache = ISR, so new Gridar posts appear within 5 min with no redeploy; errors cached only 15s). Views/templates: [backend/portfolio/frontend_views.py](backend/portfolio/frontend_views.py) + `templates/portfolio/blog_*.html`. Handles Gridar's 301 `{redirect_to}` (→ real 301), 404, hreflang from the translations endpoint.
+- **Project detail** `/project.html?id=<slug>`: [`project_detail`](backend/portfolio/frontend_views.py) renders from the ORM (`Project` by slug). Legacy numeric ids (`?id=p1`, `p2`…) 301 to `/portfolio.html`; unknown slug → 404. `templates/portfolio/project_detail.html` is self-contained (own chrome + inline lightbox), does not load `project.js`.
+
+Routes live in [backend/portfolio/urls.py](backend/portfolio/urls.py). Rewrites: `/blog`, `/blog/:path*`, `/project.html`, `/sitemap.xml` → Railway. **Security**: JSON-LD is emitted via `_json_ld()` (escapes `<`/`>`/`&`/U+2028-9 for the `<script>` context — plain `json.dumps` does NOT, which was a stored-XSS hole); Gridar HTML is rendered with `|safe` after `_strip_scripts()` light hardening.
 
 ### Bilingual system
 - **UI strings**: hardcoded in [data.js](data.js) under `translations.fr` / `translations.en`, applied via `data-i18n="key.path"` attributes. Every page implements `setupLanguage()` / `switchLanguage()`.
