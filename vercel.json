@@ -19,6 +19,10 @@
     {
       "source": "/ebeniste-yaounde-devis",
       "destination": "/ebeniste-yaounde-devis.html"
+    },
+    {
+      "source": "/prix-menuiserie-cameroun",
+      "destination": "/prix-menuiserie-cameroun.html"
     }
   ]
 }
