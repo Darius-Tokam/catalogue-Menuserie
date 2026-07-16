@@ -102,6 +102,18 @@
         } } }
     </script>
     <link rel="stylesheet" href="/styles.css">
+    <style>
+        /* Animations sûres : le masquage (.reveal-ready) est ajouté par JS.
+           Sans JS, ou si l'IntersectionObserver n'aboutit pas, tout reste visible. */
+        @keyframes heroUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+        .hero-anim { animation: heroUp .8s ease-out both; }
+        .reveal-ready { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal-ready.is-visible { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-anim { animation: none; }
+            .reveal-ready { opacity: 1 !important; transform: none !important; transition: none; }
+        }
+    </style>
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body class="bg-offwhite text-walnut font-sans antialiased overflow-x-hidden selection:bg-gold selection:text-white">
@@ -116,13 +128,13 @@
             </div>
             <div class="absolute inset-0 bg-gradient-to-br from-walnut/90 to-walnut/70"></div>
             <div class="relative container mx-auto px-6 max-w-4xl text-center">
-                <span class="inline-block text-xs uppercase tracking-[0.2em] text-gold mb-5">Ébénisterie sur mesure à Yaoundé</span>
-                <h1 class="font-serif text-4xl md:text-6xl font-bold leading-tight mb-6">Ébéniste Yaoundé : votre devis chiffré en 24h, sur simple photo</h1>
-                <p class="text-lg md:text-xl text-white/85 max-w-2xl mx-auto mb-10">Envoyez une photo du meuble que vous voulez, ou d'une inspiration, et recevez un devis chiffré avec le délai de fabrication en 24h. Sans vous déplacer à l'atelier.</p>
-                <a href="#estimateur" class="inline-flex items-center gap-2 bg-gold text-walnut font-serif text-lg px-8 py-4 rounded-sm hover:brightness-110 hover:scale-105 transition-all duration-300">
+                <span class="hero-anim inline-block text-xs uppercase tracking-[0.2em] text-gold mb-5" style="animation-delay:.05s">Ébénisterie sur mesure à Yaoundé</span>
+                <h1 class="hero-anim font-serif text-4xl md:text-6xl font-bold leading-tight mb-6" style="animation-delay:.15s">Ébéniste Yaoundé : votre devis chiffré en 24h, sur simple photo</h1>
+                <p class="hero-anim text-lg md:text-xl text-white/85 max-w-2xl mx-auto mb-10" style="animation-delay:.28s">Envoyez une photo du meuble que vous voulez, ou d'une inspiration, et recevez un devis chiffré avec le délai de fabrication en 24h. Sans vous déplacer à l'atelier.</p>
+                <a href="#estimateur" class="hero-anim inline-flex items-center gap-2 bg-gold text-walnut font-serif text-lg px-8 py-4 rounded-sm hover:brightness-110 hover:scale-105 transition-all duration-300" style="animation-delay:.4s">
                     <i data-lucide="camera" class="w-5 h-5"></i> Obtenir mon devis sur photo
                 </a>
-                <p class="text-sm text-white/50 mt-4">Estimation immédiate et gratuite, réponse d'un ébéniste sous 24h.</p>
+                <p class="hero-anim text-sm text-white/50 mt-4" style="animation-delay:.5s">Estimation immédiate et gratuite, réponse d'un ébéniste sous 24h.</p>
             </div>
         </section>
 
@@ -230,7 +242,7 @@
         <!-- 2. BÉNÉFICES -->
         <section class="py-20">
             <div class="container mx-auto px-6 max-w-6xl">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div id="benefits-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <div class="bg-white border border-oak/10 rounded-sm p-6">
                         <i data-lucide="clock" class="w-8 h-8 text-oak mb-4"></i>
                         <h3 class="font-serif text-lg font-bold text-walnut mb-2">Devis chiffré en 24h</h3>
@@ -292,7 +304,7 @@
         </section>
 
         <!-- 4. FAQ -->
-        <section class="py-16 bg-maple/20">
+        <section id="faq" class="py-16 bg-maple/20">
             <div class="container mx-auto px-6 max-w-3xl">
                 <h2 class="font-serif text-3xl font-bold text-walnut mb-8 text-center">Questions fréquentes sur l'ébénisterie à Yaoundé</h2>
                 <div class="space-y-4">
@@ -325,7 +337,7 @@
         </section>
 
         <!-- 5. CTA FINAL -->
-        <section class="py-20 bg-walnut text-white text-center">
+        <section id="cta-final" class="py-20 bg-walnut text-white text-center">
             <div class="container mx-auto px-6 max-w-2xl">
                 <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">Votre meuble commence par une photo</h2>
                 <p class="text-white/80 text-lg mb-8">Envoyez votre photo maintenant. Un ébéniste DKBOIS vous recontacte sous 24h avec un devis ferme et des réalisations similaires déjà livrées à Yaoundé.</p>

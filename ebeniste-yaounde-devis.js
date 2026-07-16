@@ -142,10 +142,43 @@ const setupForm = () => {
     });
 };
 
+// Reveal au scroll. Le masquage (.reveal-ready) n'est ajouté qu'ici : si ce JS
+// ne tourne pas, ou en reduced-motion, tout le contenu reste visible par défaut.
+const setupReveal = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+
+    const groups = [
+        { sel: '#benefits-grid > div', stagger: true },
+        { sel: '#estimateur .text-center.mb-10, #devis-form', stagger: false },
+        { sel: '.prose-content h2', stagger: false },
+        { sel: '#faq h2, #faq details', stagger: true },
+        { sel: '#cta-final > div', stagger: false },
+    ];
+
+    const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    groups.forEach((g) => {
+        d.querySelectorAll(g.sel).forEach((el, i) => {
+            el.classList.add('reveal-ready');
+            if (g.stagger) el.style.transitionDelay = `${Math.min(i, 6) * 70}ms`;
+            io.observe(el);
+        });
+    });
+};
+
 d.addEventListener('DOMContentLoaded', () => {
     initComponents('home');
     applyI18n();
     if (window.lucide) window.lucide.createIcons();
     setupPhoto();
     setupForm();
+    setupReveal();
 });
