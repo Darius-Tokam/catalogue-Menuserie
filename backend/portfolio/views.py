@@ -12,8 +12,12 @@ from rest_framework.permissions import AllowAny, IsAdminUser
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters
 import os
+import json
+import urllib.request
 from datetime import datetime
 from pathlib import Path
+
+from django.core.cache import cache
 
 from . import gridar
 from .models import (
@@ -460,6 +464,40 @@ def _all_blog_posts():
     return posts
 
 
+def _fetch_landing_pages():
+    """
+    Auto-detect standalone landing pages for the sitemap.
+
+    Landing pages are static HTML files on the frontend (Vercel) with a clean-URL
+    rewrite in vercel.json; the backend (Railway) cannot see those files. They are
+    declared once in the frontend's /landing-pages.json (a static file), which this
+    fetches over HTTP and caches for 5 min. Adding a landing therefore needs no
+    backend change: create the .html, add its vercel.json rewrite, and add one entry
+    to landing-pages.json. Returns [] on any error (sitemap degrades gracefully).
+    """
+    cache_key = 'sitemap:landing_pages'
+    cached = cache.get(cache_key)
+    if cached is not None:
+        return cached
+    frontend = os.environ.get('FRONTEND_URL', 'https://fdkbois.com').rstrip('/')
+    result = []
+    try:
+        req = urllib.request.Request(
+            f"{frontend}/landing-pages.json",
+            headers={'Accept': 'application/json', 'User-Agent': 'fdkbois-sitemap/1.0'},
+        )
+        with urllib.request.urlopen(req, timeout=4) as resp:
+            data = json.loads(resp.read().decode('utf-8'))
+        if isinstance(data, list):
+            result = [d for d in data if isinstance(d, dict) and d.get('slug')]
+    except Exception:
+        result = []
+    # Short TTL when empty (likely a transient fetch failure) so a landing does
+    # not stay missing from the sitemap for 5 min; full window once we have data.
+    cache.set(cache_key, result, 300 if result else 15)
+    return result
+
+
 # Static frontend pages: (path, changefreq, priority).
 # path '' is the homepage. These mirror the real .html files at the site root.
 SITEMAP_STATIC_PAGES = [
@@ -538,9 +576,10 @@ def sitemap_view(request):
             '0.7',
         ))
 
-    # Standalone FR-only landing pages (extensionless slugs served by Vercel).
-    for path, priority in [('ebeniste-yaounde-devis', '0.9')]:
-        loc = f"{frontend}/{path}"
+    # Standalone landing pages, auto-detected from the frontend's landing-pages.json
+    # (see _fetch_landing_pages). Extensionless FR-only slugs served by Vercel.
+    for lp in _fetch_landing_pages():
+        loc = f"{frontend}/{lp['slug']}"
         urls.append({
             'loc': loc,
             'alternates': [
@@ -548,8 +587,8 @@ def sitemap_view(request):
                 {'lang': 'x-default', 'href': loc},
             ],
             'lastmod': site_lastmod.strftime('%Y-%m-%d'),
-            'changefreq': 'monthly',
-            'priority': priority,
+            'changefreq': lp.get('changefreq', 'monthly'),
+            'priority': lp.get('priority', '0.8'),
         })
 
     # Blog: the /blog list plus every Gridar post. Each post is a single-language
