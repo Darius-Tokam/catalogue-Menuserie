@@ -15,6 +15,10 @@
     {
       "source": "/project.html",
       "destination": "https://carefree-heart-production-ec3a.up.railway.app/project.html"
+    },
+    {
+      "source": "/ebeniste-yaounde-devis",
+      "destination": "/ebeniste-yaounde-devis.html"
     }
   ]
 }

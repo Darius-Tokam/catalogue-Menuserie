@@ -538,6 +538,20 @@ def sitemap_view(request):
             '0.7',
         ))
 
+    # Standalone FR-only landing pages (extensionless slugs served by Vercel).
+    for path, priority in [('ebeniste-yaounde-devis', '0.9')]:
+        loc = f"{frontend}/{path}"
+        urls.append({
+            'loc': loc,
+            'alternates': [
+                {'lang': 'fr', 'href': loc},
+                {'lang': 'x-default', 'href': loc},
+            ],
+            'lastmod': site_lastmod.strftime('%Y-%m-%d'),
+            'changefreq': 'monthly',
+            'priority': priority,
+        })
+
     # Blog: the /blog list plus every Gridar post. Each post is a single-language
     # document with its own slug, so its hreflang is just its own language.
     urls.append(build_entry('blog', site_lastmod, 'weekly', '0.8'))
