@@ -16,13 +16,18 @@ const BASE_PRICE = {
     bibliotheque: [180000, 700000],
 };
 const SIZE_FACTOR = { petit: 0.8, moyen: 1.0, grand: 1.3 };
-const ESSENCE_FACTOR = { sapelli: 1.0, iroko: 1.12, bibolo: 1.2 };
+// Essences du marché intérieur camerounais, du plus accessible au plus premium.
+const ESSENCE_FACTOR = {
+    ayous: 0.8, sapelli: 1.0, movingui: 1.05, iroko: 1.12,
+    bibolo: 1.2, padouk: 1.25, doussie: 1.35, bubinga: 1.45,
+};
 const VILLE_FACTOR = { yaounde: 1.0, douala: 1.05, autre: 1.0 };
 const LABELS = {
     porte: 'Porte', placard: 'Placard / dressing', meuble: 'Meuble', table: 'Table',
     cuisine: 'Cuisine', lit: 'Lit', bibliotheque: 'Bibliothèque',
     petit: 'petit', moyen: 'moyen', grand: 'grand',
-    sapelli: 'sapelli', iroko: 'iroko', bibolo: 'bibolo',
+    ayous: 'ayous', sapelli: 'sapelli', movingui: 'movingui', iroko: 'iroko',
+    bibolo: 'bibolo', padouk: 'padouk', doussie: 'doussié', bubinga: 'bubinga',
     yaounde: 'Yaoundé', douala: 'Douala', autre: 'autre ville',
 };
 

@@ -23,6 +23,10 @@
     {
       "source": "/prix-menuiserie-cameroun",
       "destination": "/prix-menuiserie-cameroun.html"
+    },
+    {
+      "source": "/cuisine-bois-massif-cameroun",
+      "destination": "/cuisine-bois-massif-cameroun.html"
     }
   ]
 }

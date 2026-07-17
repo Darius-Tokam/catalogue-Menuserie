@@ -9,7 +9,11 @@ class Project(models.Model):
     # Suggested values shown in the admin as datalist hints (non-binding)
     CATEGORY_SUGGESTIONS = ['Cuisine', 'Salon', 'Extérieur']
     TYPE_SUGGESTIONS = ['Création', 'Restauration', 'Agencement']
-    MATERIAL_SUGGESTIONS = ['Chêne', 'Noyer', 'Érable']
+    # Essences du marché intérieur camerounais (l'atelier est à Yaoundé), du plus
+    # accessible au plus premium. Champ libre : ce ne sont que des suggestions.
+    MATERIAL_SUGGESTIONS = [
+        'Iroko', 'Sapelli', 'Ayous', 'Bibolo', 'Movingui', 'Padouk', 'Doussié', 'Bubinga',
+    ]
 
     # Basic fields
     slug = models.SlugField(unique=True, max_length=200, blank=True)
