@@ -93,10 +93,10 @@ Follow the prompts to create an admin account.
 ### 5. Run Development Server
 
 ```bash
-python manage.py runserver
+python manage.py runserver 3000
 ```
 
-The server will start at `http://127.0.0.1:8000/`
+The server will start at `http://127.0.0.1:3000/`. The port must be `3000`: the frontend (`api-config.js`) is hardcoded to call the API at `localhost:3000` in local development.
 
 ## API Endpoints
 
@@ -151,7 +151,7 @@ All API endpoints support the `?lang=fr` or `?lang=en` query parameter for langu
 ### Django Admin
 Access the full Django admin interface at:
 ```
-http://127.0.0.1:8000/admin/
+http://127.0.0.1:3000/admin/
 ```
 
 Features:
@@ -164,7 +164,7 @@ Features:
 ### Custom Admin Dashboard
 Access the custom dashboard at:
 ```
-http://127.0.0.1:8000/dashboard/
+http://127.0.0.1:3000/dashboard/
 ```
 
 Features:
@@ -275,21 +275,21 @@ CORS is configured to allow requests from:
 
 ```javascript
 // Fetch all projects (French)
-fetch('http://127.0.0.1:8000/api/projects/?lang=fr')
+fetch('http://127.0.0.1:3000/api/projects/?lang=fr')
   .then(res => res.json())
   .then(data => {
     console.log(data.results); // Array of projects
   });
 
 // Fetch featured projects (English)
-fetch('http://127.0.0.1:8000/api/projects/featured/?lang=en')
+fetch('http://127.0.0.1:3000/api/projects/featured/?lang=en')
   .then(res => res.json())
   .then(data => {
     console.log(data); // Array of featured projects
   });
 
 // Submit contact form
-fetch('http://127.0.0.1:8000/api/contact/', {
+fetch('http://127.0.0.1:3000/api/contact/', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -368,10 +368,7 @@ fetch('http://127.0.0.1:8000/api/contact/', {
 ## Troubleshooting
 
 ### Port already in use
-```bash
-# Use a different port
-python manage.py runserver 8001
-```
+Port `3000` must stay free: the frontend expects the API there. Free whatever is already using it instead of switching ports (e.g. on Windows: `netstat -ano | findstr :3000`, then stop that process).
 
 ### Database locked (SQLite)
 ```bash
@@ -396,13 +393,13 @@ Or use curl:
 
 ```bash
 # Test projects endpoint
-curl http://127.0.0.1:8000/api/projects/?lang=fr
+curl http://127.0.0.1:3000/api/projects/?lang=fr
 
 # Test services endpoint
-curl http://127.0.0.1:8000/api/services/
+curl http://127.0.0.1:3000/api/services/
 
 # Test contact submission
-curl -X POST http://127.0.0.1:8000/api/contact/ \
+curl -X POST http://127.0.0.1:3000/api/contact/ \
   -H "Content-Type: application/json" \
   -d '{"firstname":"Test","lastname":"User","email":"test@example.com","project_type":"interior","description":"Test project","gdpr_consent":true}'
 ```
