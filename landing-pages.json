@@ -1,5 +1,42 @@
 [
-  { "slug": "ebeniste-yaounde-devis", "priority": "0.9", "changefreq": "monthly" },
-  { "slug": "prix-menuiserie-cameroun", "priority": "0.9", "changefreq": "monthly" },
-  { "slug": "cuisine-bois-massif-cameroun", "priority": "0.9", "changefreq": "monthly" }
+  {
+    "slug": "ebeniste-yaounde-devis",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  },
+  {
+    "slug": "prix-menuiserie-cameroun",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  },
+  {
+    "slug": "cuisine-bois-massif-cameroun",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  },
+  {
+    "slug": "salon-en-bois-cameroun",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  },
+  {
+    "slug": "lit-bois-massif-cameroun",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  },
+  {
+    "slug": "table-bois-massif-cameroun",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  },
+  {
+    "slug": "porte-bois-massif-cameroun",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  },
+  {
+    "slug": "menuisier-douala",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  }
 ]

@@ -62,7 +62,23 @@ export function createFooter() {
                 </div>
             </div>
 
-            <div class="border-t border-oak/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-walnut/60">
+            <!-- Pages sur mesure : lien interne site-wide vers chaque landing.
+                 Sans ce bloc elles restent orphelines et ne se positionnent pas. -->
+            <div class="border-t border-oak/10 mt-12 pt-8">
+                <h3 class="font-serif font-bold text-walnut mb-4 text-sm">Estimez votre projet</h3>
+                <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-walnut/80">
+                    <li><a href="/cuisine-bois-massif-cameroun" class="hover:text-oak transition-colors">Cuisine en bois massif</a></li>
+                    <li><a href="/salon-en-bois-cameroun" class="hover:text-oak transition-colors">Salon en bois</a></li>
+                    <li><a href="/lit-bois-massif-cameroun" class="hover:text-oak transition-colors">Lit en bois massif</a></li>
+                    <li><a href="/table-bois-massif-cameroun" class="hover:text-oak transition-colors">Table en bois massif</a></li>
+                    <li><a href="/porte-bois-massif-cameroun" class="hover:text-oak transition-colors">Porte en bois massif</a></li>
+                    <li><a href="/prix-menuiserie-cameroun" class="hover:text-oak transition-colors">Prix de la menuiserie</a></li>
+                    <li><a href="/ebeniste-yaounde-devis" class="hover:text-oak transition-colors">Ébéniste à Yaoundé</a></li>
+                    <li><a href="/menuisier-douala" class="hover:text-oak transition-colors">Menuisier à Douala</a></li>
+                </ul>
+            </div>
+
+            <div class="border-t border-oak/10 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-walnut/60">
                 <p>&copy; 2024 DKbois. <span data-i18n="footer.rights"></span></p>
                 <div class="flex gap-6 mt-4 md:mt-0">
                     <a href="#" class="hover:text-oak">Mentions Légales</a>

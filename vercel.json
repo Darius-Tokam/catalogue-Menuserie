@@ -27,6 +27,26 @@
     {
       "source": "/cuisine-bois-massif-cameroun",
       "destination": "/cuisine-bois-massif-cameroun.html"
+    },
+    {
+      "source": "/salon-en-bois-cameroun",
+      "destination": "/salon-en-bois-cameroun.html"
+    },
+    {
+      "source": "/lit-bois-massif-cameroun",
+      "destination": "/lit-bois-massif-cameroun.html"
+    },
+    {
+      "source": "/table-bois-massif-cameroun",
+      "destination": "/table-bois-massif-cameroun.html"
+    },
+    {
+      "source": "/porte-bois-massif-cameroun",
+      "destination": "/porte-bois-massif-cameroun.html"
+    },
+    {
+      "source": "/menuisier-douala",
+      "destination": "/menuisier-douala.html"
     }
   ]
 }
