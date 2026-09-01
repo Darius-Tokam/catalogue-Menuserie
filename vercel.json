@@ -47,6 +47,10 @@
     {
       "source": "/menuisier-douala",
       "destination": "/menuisier-douala.html"
+    },
+    {
+      "source": "/plafond-bois-cameroun",
+      "destination": "/plafond-bois-cameroun.html"
     }
   ]
 }

@@ -72,6 +72,7 @@ export function createFooter() {
                     <li><a href="/lit-bois-massif-cameroun" class="hover:text-oak transition-colors">Lit en bois massif</a></li>
                     <li><a href="/table-bois-massif-cameroun" class="hover:text-oak transition-colors">Table en bois massif</a></li>
                     <li><a href="/porte-bois-massif-cameroun" class="hover:text-oak transition-colors">Porte en bois massif</a></li>
+                    <li><a href="/plafond-bois-cameroun" class="hover:text-oak transition-colors">Plafond en bois</a></li>
                     <li><a href="/prix-menuiserie-cameroun" class="hover:text-oak transition-colors">Prix de la menuiserie</a></li>
                     <li><a href="/ebeniste-yaounde-devis" class="hover:text-oak transition-colors">Ébéniste à Yaoundé</a></li>
                     <li><a href="/menuisier-douala" class="hover:text-oak transition-colors">Menuisier à Douala</a></li>

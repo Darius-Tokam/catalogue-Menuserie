@@ -38,5 +38,10 @@
     "slug": "menuisier-douala",
     "priority": "0.9",
     "changefreq": "monthly"
+  },
+  {
+    "slug": "plafond-bois-cameroun",
+    "priority": "0.9",
+    "changefreq": "monthly"
   }
 ]
