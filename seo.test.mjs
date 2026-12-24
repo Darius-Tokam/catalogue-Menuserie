@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { allProjectsFor, projectCard } from './catalogue.js';
 import { canonicalSitemap } from './api/sitemap.js';
@@ -36,8 +36,12 @@ for (const name of ['index','about','services','contact','mathurin-defehe','port
     const path = name === 'index' ? '/' : '/' + name + '.html';
     const url = origin + path;
     for (const lang of ['fr','en']) test(name + ' ' + lang, () => {
-        const file = (lang === 'en' ? '/en/' : '/') + name + '.html';
-        const dom = new JSDOM(readFileSync('dist' + file, 'utf8'), {url});
+        const file = '/' + lang + '/' + name + '.html';
+        assert.equal(existsSync(config.outputDirectory + '/' + name + '.html'), false);
+        const matched = config.rewrites.find(rule => rule.source === path &&
+            (!rule.has || rule.has.every(t => t.key === 'lang' && t.value === lang)));
+        assert.equal(matched?.destination, file);
+        const dom = new JSDOM(readFileSync(config.outputDirectory + file, 'utf8'), {url});
         const d = dom.window.document;
         assert.equal(d.documentElement.lang, lang);
         assert.equal(d.querySelectorAll('h1').length, 1);

@@ -20,25 +20,27 @@ const pages = {
     'mathurin-defehe': ['mathurin', 'Mathurin Defehe, master craftsman', translations.en.mathurin_page.hero_subtitle],
 };
 
-await mkdir('dist/en', {recursive: true});
-await cp('image', 'dist/image', {recursive: true});
+await mkdir('dist/site/en', {recursive: true});
+await mkdir('dist/site/fr', {recursive: true});
+await cp('image', 'dist/site/image', {recursive: true});
 const css = await postcss([tailwindcss(config)]).process(
     '@tailwind base; @tailwind components; @tailwind utilities;', {from: undefined});
-await writeFile('dist/catalogue.css', css.css);
+await writeFile('dist/site/catalogue.css', css.css);
 for (const file of await readdir('.')) {
-    if (file === 'tailwind.config.js') continue;
+    // Une page directement à la racine masquerait la règle ?lang=en de Vercel.
+    if (file === 'tailwind.config.js' || Object.keys(pages).some(name => file === name + '.html')) continue;
     if (/\.(js|html|css)$/.test(file) || /^(robots|[a-f0-9]{32})\.txt$/.test(file))
-        await cp(file, 'dist/' + file);
+        await cp(file, 'dist/site/' + file);
 }
 
 const hero = await fetch('https://r2.flowith.net/files/jpeg/FE8CF-hero_section_woodworking_placeholder_index_2@1024x1024.jpeg', {signal: AbortSignal.timeout(20000)});
 if (!hero.ok) throw new Error('Missing original homepage image');
 const original = Buffer.from(await hero.arrayBuffer());
 for (const width of [640, 1024])
-    await sharp(original).resize({width}).webp({quality: 82}).toFile('dist/image/wood-' + width + '.webp');
+    await sharp(original).resize({width}).webp({quality: 82}).toFile('dist/site/image/wood-' + width + '.webp');
 for (const scale of [1, 2])
     await sharp('image/Création sans titre.svg').resize({height: 96 * scale}).webp({quality: 93})
-        .toFile('dist/image/logo-nav' + (scale === 1 ? '' : '-2x') + '.webp');
+        .toFile('dist/site/image/logo-nav' + (scale === 1 ? '' : '-2x') + '.webp');
 
 for (const lang of ['fr','en']) {
     const projects = await allProjectsFor(page => API.projects.list(lang, { page }));
@@ -89,7 +91,7 @@ for (const lang of ['fr','en']) {
             for (const project of projects) grid.append(projectCard(d, project, lang));
         }
         localizeLinks(d, lang);
-        await writeFile('dist/' + (lang === 'en' ? 'en/' : '') + name + '.html', dom.serialize());
+        await writeFile('dist/site/' + lang + '/' + name + '.html', dom.serialize());
         dom.window.close();
     }
     console.log(lang, Object.keys(pages).length, 'pages', projects.length, 'projects');

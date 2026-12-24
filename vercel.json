@@ -67,6 +67,30 @@
       "destination": "/en/mathurin-defehe.html"
     },
     {
+      "source": "/",
+      "destination": "/fr/index.html"
+    },
+    {
+      "source": "/portfolio.html",
+      "destination": "/fr/portfolio.html"
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/fr/contact.html"
+    },
+    {
+      "source": "/about.html",
+      "destination": "/fr/about.html"
+    },
+    {
+      "source": "/services.html",
+      "destination": "/fr/services.html"
+    },
+    {
+      "source": "/mathurin-defehe.html",
+      "destination": "/fr/mathurin-defehe.html"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
     },
@@ -120,7 +144,7 @@
     }
   ],
   "buildCommand": "npm run build",
-  "outputDirectory": "dist",
+  "outputDirectory": "dist/site",
   "redirects": [
     {
       "source": "/index.html",
