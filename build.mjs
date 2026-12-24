@@ -22,6 +22,8 @@ const pages = {
 
 await mkdir('dist/site/en', {recursive: true});
 await mkdir('dist/site/fr', {recursive: true});
+// Django consulte ce fichier public pour générer le sitemap des pages commerciales.
+await cp('landing-pages.json', 'dist/site/landing-pages.json');
 await cp('image', 'dist/site/image', {recursive: true});
 const css = await postcss([tailwindcss(config)]).process(
     '@tailwind base; @tailwind components; @tailwind utilities;', {from: undefined});
