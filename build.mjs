@@ -30,7 +30,7 @@ const css = await postcss([tailwindcss(config)]).process(
 await writeFile('dist/site/catalogue.css', css.css);
 for (const file of await readdir('.')) {
     // Une page directement à la racine masquerait la règle ?lang=en de Vercel.
-    if (file === 'tailwind.config.js' || Object.keys(pages).some(name => file === name + '.html')) continue;
+    if (file === 'project-html.js' || file === 'tailwind.config.js' || Object.keys(pages).some(name => file === name + '.html')) continue;
     if (/\.(js|html|css)$/.test(file) || /^(robots|[a-f0-9]{32})\.txt$/.test(file))
         await cp(file, 'dist/site/' + file);
 }
