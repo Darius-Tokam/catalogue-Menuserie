@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { allProjectsFor, projectCard } from './catalogue.js';
 import { canonicalLinks } from './api/blog.js';
-import { canonicalSitemap } from './api/sitemap.js';
+import { canonicalSitemap, withLandingPages } from './api/sitemap.js';
 
 const origin = 'https://fdkbois.com';
 const xml = canonicalSitemap(await (await fetch(origin + '/sitemap.xml')).text());
@@ -106,4 +106,26 @@ test('Fiches du portfolio, navigation canonique et anciennes URL', async t => {
     assert.equal(res.code,404);
     await project({method:'POST',query:{}},res);
     assert.equal(res.code,405);
+});
+
+test('Le manifeste public et le sitemap conservent toutes les pages commerciales une seule fois', () => {
+    const pages = JSON.parse(readFileSync('landing-pages.json', 'utf8'));
+    assert.deepEqual(JSON.parse(readFileSync(config.outputDirectory + '/landing-pages.json', 'utf8')), pages);
+    const seen = new Set(pages.map(p => p.slug));
+    assert.equal(seen.size, pages.length);
+    assert.ok(seen.has('menuisier-douala'));
+    for (const slug of seen) {
+        assert.ok(existsSync(config.outputDirectory + '/' + slug + '.html'));
+        assert.ok(config.rewrites.some(rule => rule.source === '/' + slug && rule.destination === '/' + slug + '.html'));
+    }
+    const partial = '<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>' + origin +
+        '/menuisier-douala</loc></url><url><loc>' + origin + '/blog</loc></url></urlset>';
+    for (const sample of [partial,xml]) {
+        const out = withLandingPages(sample);
+        assert.equal(withLandingPages(out), out);
+        const doc = new JSDOM(out,{contentType:'text/xml'}).window.document;
+        const locations = [...doc.querySelectorAll('loc')].map(l => l.textContent);
+        for (const slug of seen) assert.equal(locations.filter(l => l === origin + '/' + slug).length, 1);
+        assert.ok(locations.includes(origin + '/blog'));
+    }
 });
