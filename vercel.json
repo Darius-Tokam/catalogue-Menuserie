@@ -96,11 +96,11 @@
     },
     {
       "source": "/blog",
-      "destination": "https://carefree-heart-production-ec3a.up.railway.app/blog"
+      "destination": "/api/blog"
     },
     {
       "source": "/blog/:path*",
-      "destination": "https://carefree-heart-production-ec3a.up.railway.app/blog/:path*"
+      "destination": "/api/blog?slug=:path*"
     },
     {
       "source": "/project.html",

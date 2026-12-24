@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { allProjectsFor, projectCard } from './catalogue.js';
+import { canonicalLinks } from './api/blog.js';
 import { canonicalSitemap } from './api/sitemap.js';
 
 const origin = 'https://fdkbois.com';
@@ -63,3 +64,12 @@ for (const name of ['index','about','services','contact','mathurin-defehe','port
         dom.window.close();
     });
 }
+
+test('Les liens HTML du blog ciblent directement les articles et conservent les filtres', () => {
+    const html = '<a href="/blog/article?lang=fr">A</a><link rel="alternate" hreflang="fr" href="https://fdkbois.com/blog/article?lang=fr">';
+    assert.equal(canonicalLinks(html), html.replaceAll('?lang=fr', ''));
+    assert.equal(canonicalLinks('<a href="/blog?category=bois&amp;lang=fr&amp;page=2">'), '<a href="/blog?category=bois&amp;page=2">');
+    assert.equal(canonicalLinks('<a href="/index.html?lang=fr">'), '<a href="/">');
+    const keep = '<a href="/blog?lang=en">English</a><a href="https://example.org/?lang=fr">Externe</a>';
+    assert.equal(canonicalLinks(keep), keep);
+});
