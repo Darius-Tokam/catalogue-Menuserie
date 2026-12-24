@@ -129,3 +129,20 @@ test('Le manifeste public et le sitemap conservent toutes les pages commerciales
         assert.ok(locations.includes(origin + '/blog'));
     }
 });
+
+test('Fiches anglaises, seuls les textes français connus sont traduits', async () => {
+    const {translateProject} = await import('./project-html.js');
+    const doc = '<html lang="en"><head><title>Banc | DKBOIS</title><meta property="og:title" content="Banc">' +
+        '<script type="application/ld+json">{"name":"Banc"}</script></head><body><h1>Banc</h1>' +
+        '<p>New text from the workshop</p><img alt="Banc" src="/Banc"><script>let x="Banc"</script></body></html>';
+    const fr = doc.replace('lang="en"', 'lang="fr"');
+    assert.equal(translateProject(fr),fr);
+    const out = translateProject(doc);
+    assert.ok(out.includes('<title>Sapele bench | DKBOIS</title>'));
+    assert.ok(out.includes('<h1>Sapele bench</h1>'));
+    assert.ok(out.includes('content="Sapele bench"'));
+    assert.ok(out.includes('{"name":"Sapele bench"}'));
+    assert.ok(out.includes('<p>New text from the workshop</p>'));
+    assert.ok(out.includes('alt="Sapele bench" src="/Banc"'));
+    assert.ok(out.includes('let x="Banc"'));
+});

@@ -1,3 +1,4 @@
+import { translateProject } from '../project-html.js';
 import { BACKEND } from '../api-config.js';
 import { canonicalLinks } from './blog.js';
 
@@ -6,7 +7,7 @@ import { canonicalLinks } from './blog.js';
 export function projectHtml(html) {
     // Sans le script Tailwind, les photos originales dépassent la largeur du mobile.
     const fallback = '<noscript><style>body{overflow-wrap:anywhere}img,button{max-width:100%;height:auto}#lightbox{display:none}</style></noscript>';
-    return canonicalLinks(html).replace('</head>', fallback + '</head>');
+    return canonicalLinks(translateProject(html)).replace('</head>', fallback + '</head>');
 }
 
 export default async function project(req, res) {

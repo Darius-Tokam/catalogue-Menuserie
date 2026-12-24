@@ -1,3 +1,4 @@
+import { english } from './project-english.js';
 import { projectPath, localizeLinks } from "./catalogue.js";
 import { translations } from './data.js';
 import { API } from './api-config.js';
@@ -130,6 +131,7 @@ const renderPortfolio = async () => {
         }
 
         grid.innerHTML = projects.map((p, index) => {
+            if (currentLang === 'en') p = {...p, title: english(p.title), category: english(p.category)};
             // Ajouter des variations de taille comme dans l'original
             const sizes = ['col-span-1', 'col-span-1 lg:col-span-2', 'col-span-1'];
             const size = sizes[index % sizes.length];
@@ -144,7 +146,7 @@ const renderPortfolio = async () => {
 
             return `
                 <a href="${projectPath(p.slug, currentLang)}" class="portfolio-item relative overflow-hidden rounded-sm group cursor-pointer ${size} h-64 md:h-80 bg-gray-200">
-                    <img data-src="${imageUrl}" alt="${p.title} - ${p.category} en menuiserie et ébénisterie sur mesure par DKBOIS à Yaoundé, Cameroun" class="lazy w-full h-full object-cover object-center">
+                    <img data-src="${imageUrl}" alt="${p.title} - ${p.category} ${currentLang === 'en' ? 'by DKBOIS in Yaoundé, Cameroon' : 'en menuiserie et ébénisterie sur mesure par DKBOIS à Yaoundé, Cameroun'}" class="lazy w-full h-full object-cover object-center">
                     <div class="portfolio-overlay absolute inset-0 flex flex-col justify-end p-6">
                         <span class="text-gold-contrast text-xs font-serif tracking-widest uppercase mb-1 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">${p.category}</span>
                         <h3 class="text-white font-serif text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">${p.title}</h3>

@@ -1,3 +1,5 @@
+import { english } from './project-english.js';
+
 // Le serveur limite une réponse à 20 fiches. Ne suivre que le numéro
 // de page local, jamais une adresse absolue fournie par l’API.
 export async function allProjectsFor(fetchPage) {
@@ -50,6 +52,8 @@ const escapeHTML = value => String(value ?? '').replaceAll('&','&amp;').replaceA
     .replaceAll('>','&gt;').replaceAll('"','&quot;');
 
 export function projectCard(d, p, currentLang) {
+    if (currentLang === 'en') p = {...p, title: english(p.title), short_desc: english(p.short_desc),
+        tags: p.tags?.map(english)};
     const card = d.createElement('a');
     card.href = projectPath(p.slug, currentLang);
     card.className = 'project-card group block bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-oak';
