@@ -73,3 +73,37 @@ test('Les liens HTML du blog ciblent directement les articles et conservent les 
     const keep = '<a href="/blog?lang=en">English</a><a href="https://example.org/?lang=fr">Externe</a>';
     assert.equal(canonicalLinks(keep), keep);
 });
+
+test('Fiches du portfolio, navigation canonique et anciennes URL', async t => {
+    const {default: project, projectHtml} = await import('./api/project.js');
+    assert.equal(config.rewrites.find(r => r.source === '/project.html').destination, '/api/project');
+    const res = {
+        setHeader() {}, status(code) { this.code = code; return this; },
+        end() {}, send(body) { this.body = body; }, redirect(code,path) { this.code=code; this.path=path; },
+    };
+    let response;
+    assert.match(projectHtml('<head></head>'), /<noscript><style>.*max-width:100%.*<\/style><\/noscript><\/head>/);
+    const spy = t.mock.method(globalThis, 'fetch', async () => response);
+    for (const lang of ['fr', 'en']) {
+        const query = {id:'banc',lang};
+        const suffix = lang === 'en' ? '?lang=en' : '';
+        response = new Response('<a href="/index.html?lang=' + lang + '">Accueil</a>');
+        await project({method:'GET',query}, res);
+        const url = spy.mock.calls.at(-1).arguments[0];
+        assert.equal(url.pathname + url.search, '/project.html?id=banc&lang=' + lang);
+        assert.equal(res.code,200);
+        assert.equal(res.body,'<a href="/' + suffix + '">Accueil</a>');
+        response = new Response(null,{status:301,headers:{location:'/portfolio.html?lang=' + lang}});
+        await project({method:'GET',query:{id:'p1',lang}},res);
+        assert.equal(res.code,301);
+        assert.equal(res.path,'/portfolio.html' + suffix);
+    }
+    response = new Response(null,{status:302,headers:{location:'https://example.org/portfolio.html'}});
+    await project({method:'GET',query:{}},res);
+    assert.equal(res.code,502);
+    response = new Response('Introuvable',{status:404});
+    await project({method:'GET',query:{id:'absent'}},res);
+    assert.equal(res.code,404);
+    await project({method:'POST',query:{}},res);
+    assert.equal(res.code,405);
+});
