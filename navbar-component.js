@@ -6,7 +6,7 @@ export function createNavbar(activePage = 'home') {
     navbar.innerHTML = `
         <div class="container mx-auto px-6 h-20 flex items-center justify-between transition-all duration-300 max-w-7xl" id="navbar-container">
             <a href="index.html" class="flex items-center gap-3 group">
-                <img src="image/Création sans titre.svg" alt="DKBOIS - Menuiserie et Ébénisterie d'Excellence à Yaoundé, Cameroun" class="h-24 w-auto object-contain group-hover:opacity-80 transition-opacity">
+                <img src="/image/logo-nav.webp" srcset="/image/logo-nav.webp 1x, /image/logo-nav-2x.webp 2x" alt="DKBOIS - Menuiserie et Ébénisterie d'Excellence à Yaoundé, Cameroun" class="h-24 w-auto object-contain group-hover:opacity-80 transition-opacity">
             </a>
 
             <nav class="hidden md:flex items-center gap-10">

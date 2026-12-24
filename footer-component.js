@@ -8,7 +8,7 @@ export function createFooter() {
                 <!-- Brand -->
                 <div class="space-y-6">
                     <a href="index.html" class="flex items-center gap-2 group">
-                         <img src="image/Création sans titre.svg" alt="DKbois Logo" class="h-24 w-auto object-contain group-hover:opacity-80 transition-all">
+                         <img src="/image/logo-nav.webp" srcset="/image/logo-nav.webp 1x, /image/logo-nav-2x.webp 2x" alt="DKbois Logo" class="h-24 w-auto object-contain group-hover:opacity-80 transition-all">
                     </a>
                     <p class="text-walnut/70 text-sm leading-relaxed" data-i18n="footer.about"></p>
                     <div class="flex gap-4 text-oak">
@@ -54,7 +54,7 @@ export function createFooter() {
                 <!-- Newsletter -->
                 <div>
                     <h3 class="font-serif font-bold text-walnut mb-6">Newsletter</h3>
-                    <p class="text-sm text-walnut/70 mb-4">Recevez nos actualités et nos conseils.</p>
+                    <p class="text-sm text-walnut/70 mb-4" data-i18n="interface.newsletter">Recevez nos actualités et nos conseils.</p>
                      <form id="mailchimp-form" class="flex">
                         <input type="email" placeholder="Votre email" class="w-full bg-white border border-oak/20 py-2 px-3 text-sm focus:outline-none focus:border-gold rounded-l-sm" required>
                         <button type="submit" class="bg-oak text-white px-3 hover:bg-gold transition-colors rounded-r-sm" aria-label="S'inscrire à la newsletter"><i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></button>
@@ -65,25 +65,25 @@ export function createFooter() {
             <!-- Pages sur mesure : lien interne site-wide vers chaque landing.
                  Sans ce bloc elles restent orphelines et ne se positionnent pas. -->
             <div class="border-t border-oak/10 mt-12 pt-8">
-                <h3 class="font-serif font-bold text-walnut mb-4 text-sm">Estimez votre projet</h3>
+                <h3 class="font-serif font-bold text-walnut mb-4 text-sm" data-i18n="interface.estimateShort">Estimez votre projet</h3>
                 <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-walnut/80">
-                    <li><a href="/cuisine-bois-massif-cameroun" class="hover:text-oak transition-colors">Cuisine en bois massif</a></li>
-                    <li><a href="/salon-en-bois-cameroun" class="hover:text-oak transition-colors">Salon en bois</a></li>
-                    <li><a href="/lit-bois-massif-cameroun" class="hover:text-oak transition-colors">Lit en bois massif</a></li>
-                    <li><a href="/table-bois-massif-cameroun" class="hover:text-oak transition-colors">Table en bois massif</a></li>
-                    <li><a href="/porte-bois-massif-cameroun" class="hover:text-oak transition-colors">Porte en bois massif</a></li>
-                    <li><a href="/plafond-bois-cameroun" class="hover:text-oak transition-colors">Plafond en bois</a></li>
-                    <li><a href="/prix-menuiserie-cameroun" class="hover:text-oak transition-colors">Prix de la menuiserie</a></li>
-                    <li><a href="/ebeniste-yaounde-devis" class="hover:text-oak transition-colors">Ébéniste à Yaoundé</a></li>
-                    <li><a href="/menuisier-douala" class="hover:text-oak transition-colors">Menuisier à Douala</a></li>
+                    <li><a href="/cuisine-bois-massif-cameroun" class="hover:text-oak transition-colors" data-i18n="interface.kitchen">Cuisine en bois massif</a></li>
+                    <li><a href="/salon-en-bois-cameroun" class="hover:text-oak transition-colors" data-i18n="interface.living">Salon en bois</a></li>
+                    <li><a href="/lit-bois-massif-cameroun" class="hover:text-oak transition-colors" data-i18n="interface.bed">Lit en bois massif</a></li>
+                    <li><a href="/table-bois-massif-cameroun" class="hover:text-oak transition-colors" data-i18n="interface.table">Table en bois massif</a></li>
+                    <li><a href="/porte-bois-massif-cameroun" class="hover:text-oak transition-colors" data-i18n="interface.door">Porte en bois massif</a></li>
+                    <li><a href="/plafond-bois-cameroun" class="hover:text-oak transition-colors" data-i18n="interface.ceiling">Plafond en bois</a></li>
+                    <li><a href="/prix-menuiserie-cameroun" class="hover:text-oak transition-colors" data-i18n="interface.prices">Prix de la menuiserie</a></li>
+                    <li><a href="/ebeniste-yaounde-devis" class="hover:text-oak transition-colors" data-i18n="interface.cabinetmaker">Ébéniste à Yaoundé</a></li>
+                    <li><a href="/menuisier-douala" class="hover:text-oak transition-colors" data-i18n="interface.douala">Menuisier à Douala</a></li>
                 </ul>
             </div>
 
             <div class="border-t border-oak/10 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-walnut/60">
                 <p>&copy; 2024 DKbois. <span data-i18n="footer.rights"></span></p>
                 <div class="flex gap-6 mt-4 md:mt-0">
-                    <a href="#" class="hover:text-oak">Mentions Légales</a>
-                    <a href="#" class="hover:text-oak">Politique de confidentialité</a>
+                    <a href="#" class="hover:text-oak" data-i18n="interface.legal">Mentions Légales</a>
+                    <a href="#" class="hover:text-oak" data-i18n="interface.privacy">Politique de confidentialité</a>
                 </div>
             </div>
         </div>

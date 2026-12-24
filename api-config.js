@@ -2,9 +2,10 @@
 // Ce fichier centralise toutes les interactions avec le backend Django
 
 // URL de base de l'API (détection automatique de l'environnement)
-const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+export const BACKEND = 'https://carefree-heart-production-ec3a.up.railway.app';
+const API_BASE_URL = typeof window !== 'undefined' && ['localhost','127.0.0.1'].includes(window.location.hostname)
     ? 'http://localhost:3000/api'
-    : 'https://carefree-heart-production-ec3a.up.railway.app/api';
+    : BACKEND + '/api';
 
 // Fonction utilitaire pour faire des requêtes API
 const apiRequest = async (endpoint, options = {}) => {
