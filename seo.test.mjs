@@ -146,3 +146,14 @@ test('Fiches anglaises, seuls les textes français connus sont traduits', async 
     assert.ok(out.includes('alt="Sapele bench" src="/Banc"'));
     assert.ok(out.includes('let x="Banc"'));
 });
+
+test('La fiche anglaise garde le texte fourni et renvoie à un projet voisin dans la même langue', async () => {
+    const {translateProject} = await import('./project-html.js');
+    const fromApi = '<html lang="en"><head><link rel="canonical" href="https://fdkbois.com/project.html?id=banc&amp;lang=en"></head>' +
+        '<body><p>Short</p><div><h2>Project details</h2><p>Workshop update</p></div><img alt="Banc - 1"></body></html>';
+    const out = translateProject(fromApi);
+    assert.match(out, /Workshop update/);
+    assert.match(out, /Sapele bench - 1/);
+    assert.match(out, /id=fauteuil&amp;lang=en/);
+    assert.equal(translateProject(fromApi.replace('lang="en"', 'lang="fr"')),fromApi.replace('lang="en"', 'lang="fr"'));
+});
