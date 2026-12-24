@@ -1,3 +1,4 @@
+import { localizeLinks } from "./catalogue.js";
 import { translations, faqData } from './data.js';
 import { UXEnhancements } from './ux-enhancements.js';
 import { initComponents } from './components.js';
@@ -9,27 +10,15 @@ const d = document;
 const keyPath = path => path.split('.').reduce((acc, part) => acc && acc[part], translations[currentLang]) || path;
 const updateContent = () => d.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = keyPath(el.dataset.i18n); });
 
-const updateLinkHrefs = () => {
-    d.querySelectorAll('a[href]').forEach(link => {
-        try {
-            const url = new URL(link.href, window.location.origin);
-            if (url.hostname === window.location.hostname && (url.pathname.endsWith('.html') || url.pathname === '/blog' || url.pathname.startsWith('/blog/'))) {
-                url.searchParams.set('lang', currentLang);
-                link.href = url.toString();
-            }
-        } catch (e) { /* ignore */ }
-    });
-};
-
 const setupLanguage = () => {
-    currentLang = new URLSearchParams(window.location.search).get('lang') || 'fr';
+    currentLang = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'fr';
     d.documentElement.lang = currentLang;
     const langToggle = d.getElementById('lang-toggle');
     if (langToggle) langToggle.textContent = currentLang === 'fr' ? 'EN' : 'FR';
     const mobileLangToggle = d.getElementById('mobile-lang-toggle');
     if (mobileLangToggle) mobileLangToggle.textContent = currentLang === 'fr' ? 'EN' : 'FR';
     updateContent();
-    updateLinkHrefs();
+    localizeLinks(d, currentLang);
     renderFAQ();
     renderFormOptions();
 };
@@ -37,7 +26,8 @@ const setupLanguage = () => {
 const switchLanguage = () => {
     currentLang = currentLang === 'fr' ? 'en' : 'fr';
     const url = new URL(window.location);
-    url.searchParams.set('lang', currentLang);
+    if (currentLang === 'en') url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
     window.history.pushState({}, '', url);
     setupLanguage();
     lucide.createIcons();

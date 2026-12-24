@@ -1,0 +1,15 @@
+{
+  "name": "fdkbois-catalogue",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test seo.test.mjs"
+  },
+  "dependencies": {
+    "jsdom": "26.1.0",
+    "postcss": "8.5.8",
+    "sharp": "0.34.5",
+    "tailwindcss": "3.4.17"
+  }
+}

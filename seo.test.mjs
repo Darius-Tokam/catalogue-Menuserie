@@ -1,0 +1,61 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { JSDOM } from 'jsdom';
+import { allProjectsFor, projectCard } from './catalogue.js';
+import { canonicalSitemap } from './api/sitemap.js';
+
+const origin = 'https://fdkbois.com';
+const xml = canonicalSitemap(await (await fetch(origin + '/sitemap.xml')).text());
+const map = new JSDOM(xml, {contentType:'text/xml'}).window.document;
+const projects = [...map.querySelectorAll('loc')].map(x => x.textContent).filter(x => x.includes('/project.html?id='));
+const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
+
+test('Les deux pages de résultats et les garde-fous de pagination', async () => {
+    const items = await allProjectsFor(page => ({ count: 2, next: page === 1, results: [{slug:'slug-'+page}] }));
+    assert.equal(items.length, 2);
+    await assert.rejects(allProjectsFor(() => ({ count: 2, next: true, results: [{slug:'repeat'}] })));
+    await assert.rejects(allProjectsFor(() => ({ count: 2, results: [{slug:'only'}] })));
+});
+
+test('Les cibles françaises des projets utilisent la même URL que la canonique', () => {
+    assert.ok(projects.length > 20);
+    assert.ok(!xml.includes('lang=fr'));
+    assert.equal(canonicalSitemap('<urlset><link href="https://fdkbois.com/project.html?id=a&amp;lang=fr"/></urlset>'),
+        '<urlset><link href="https://fdkbois.com/project.html?id=a"/></urlset>');
+});
+
+test('Les fiches traitent le contenu du catalogue comme texte', () => {
+    const d = new JSDOM('').window.document;
+    const card = projectCard(d, {slug:'table',title:'<table>', tags:['<i>'], short_desc:'<a>'}, 'fr');
+    assert.equal(card.querySelector('h3').textContent, '<table>');
+    assert.equal(card.querySelector('a, table'), null);
+});
+
+for (const name of ['index','about','services','contact','mathurin-defehe','portfolio']) {
+    const path = name === 'index' ? '/' : '/' + name + '.html';
+    const url = origin + path;
+    for (const lang of ['fr','en']) test(name + ' ' + lang, () => {
+        const file = (lang === 'en' ? '/en/' : '/') + name + '.html';
+        const dom = new JSDOM(readFileSync('dist' + file, 'utf8'), {url});
+        const d = dom.window.document;
+        assert.equal(d.documentElement.lang, lang);
+        assert.equal(d.querySelectorAll('h1').length, 1);
+        assert.ok(!d.body.textContent.includes('interface.'));
+        if (name === 'portfolio') assert.ok(d.body.textContent.includes(lang === 'en' ? 'Explore our work' : 'Explorer nos réalisations'));
+        assert.ok(d.querySelector('h1').textContent.trim().length > 5);
+        assert.equal(d.querySelector('link[rel=canonical]').href, url + (lang === 'en' ? '?lang=en' : ''));
+        for (const l of ['fr','en','x-default']) {
+            assert.equal(d.querySelector('link[hreflang="' + l + '"]').href, url + (l === 'en' ? '?lang=en' : ''));
+        }
+        if (lang === 'en') assert.ok(config.rewrites.some(rule => rule.source === path && rule.destination === file &&
+            rule.has?.some(x => x.type === 'query' && x.key === 'lang' && x.value === 'en')));
+        assert.ok(d.querySelector('link[href="/catalogue.css"]'));
+        assert.equal(d.querySelector('a[href*="lang=fr"]'), null);
+        if (name === 'portfolio') {
+            const urls = [...d.querySelectorAll('#projects-grid a.project-card')].map(a=>a.href);
+            assert.deepEqual(urls.sort(), projects.map(x=>x+(lang==='en'?'&lang=en':'')).sort());
+        }
+        dom.window.close();
+    });
+}

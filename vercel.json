@@ -1,8 +1,74 @@
 {
   "rewrites": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/portfolio.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/portfolio.html"
+    },
+    {
+      "source": "/contact.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/contact.html"
+    },
+    {
+      "source": "/about.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/about.html"
+    },
+    {
+      "source": "/services.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/services.html"
+    },
+    {
+      "source": "/mathurin-defehe.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/mathurin-defehe.html"
+    },
+    {
       "source": "/sitemap.xml",
-      "destination": "https://carefree-heart-production-ec3a.up.railway.app/sitemap.xml"
+      "destination": "/api/sitemap"
     },
     {
       "source": "/blog",
@@ -51,6 +117,15 @@
     {
       "source": "/plafond-bois-cameroun",
       "destination": "/plafond-bois-cameroun.html"
+    }
+  ],
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

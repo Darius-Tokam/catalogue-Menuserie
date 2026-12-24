@@ -310,3 +310,16 @@ button:disabled, .btn:disabled {
         scroll-behavior: auto;
     }
 }
+
+/* Les cibles tactiles de 44 px restent entières, même avec vingt avis. */
+#testimonial-dots { flex-wrap: wrap; }
+@media (max-width: 768px) {
+    #testimonial-dots { gap: 0; }
+    #testimonial-dots button {
+        padding: 16px;
+        background-clip: content-box;
+    }
+}
+@media (scripting: none) {
+    #mobile-menu-btn, #lang-toggle, #catalogue-filters, #projects-grid ~ #empty-state { display: none; }
+}

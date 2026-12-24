@@ -1,3 +1,4 @@
+import { projectPath, localizeLinks } from "./catalogue.js";
 import { translations } from './data.js';
 import { API } from './api-config.js';
 import { UXEnhancements } from './ux-enhancements.js';
@@ -14,28 +15,14 @@ const updateContent = () => {
     });
 };
 
-const updateLinkHrefs = () => {
-    d.querySelectorAll('a[href]').forEach(link => {
-        try {
-            const url = new URL(link.href, window.location.origin);
-            if (url.hostname === window.location.hostname && (url.pathname.endsWith('.html') || url.pathname === '/blog' || url.pathname.startsWith('/blog/'))) {
-                url.searchParams.set('lang', currentLang);
-                link.href = url.toString();
-            }
-        } catch (e) {
-        }
-    });
-};
-
 const setupLanguage = () => {
     const urlParams = new URLSearchParams(window.location.search);
     const langParam = urlParams.get('lang');
-    const browserLang = navigator.language.split('-')[0];
-    currentLang = ['fr', 'en'].includes(langParam) ? langParam : (['fr', 'en'].includes(browserLang) ? browserLang : 'fr');
+    currentLang = langParam === 'en' ? 'en' : 'fr';
 
     d.documentElement.lang = currentLang;
     updateContent();
-    updateLinkHrefs();
+    localizeLinks(d, currentLang);
 
     const langToggle = d.getElementById('lang-toggle');
     const mobileLangToggle = d.getElementById('mobile-lang-toggle');
@@ -46,7 +33,8 @@ const setupLanguage = () => {
 const switchLanguage = () => {
     currentLang = currentLang === 'fr' ? 'en' : 'fr';
     const url = new URL(window.location);
-    url.searchParams.set('lang', currentLang);
+    if (currentLang === 'en') url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
     window.history.pushState({}, '', url);
     setupLanguage();
 
@@ -155,7 +143,7 @@ const renderPortfolio = async () => {
             }
 
             return `
-                <a href="project.html?id=${p.slug}&lang=${currentLang}" class="portfolio-item relative overflow-hidden rounded-sm group cursor-pointer ${size} h-64 md:h-80 bg-gray-200">
+                <a href="${projectPath(p.slug, currentLang)}" class="portfolio-item relative overflow-hidden rounded-sm group cursor-pointer ${size} h-64 md:h-80 bg-gray-200">
                     <img data-src="${imageUrl}" alt="${p.title} - ${p.category} en menuiserie et ébénisterie sur mesure par DKBOIS à Yaoundé, Cameroun" class="lazy w-full h-full object-cover object-center">
                     <div class="portfolio-overlay absolute inset-0 flex flex-col justify-end p-6">
                         <span class="text-gold-contrast text-xs font-serif tracking-widest uppercase mb-1 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">${p.category}</span>
@@ -229,7 +217,7 @@ const renderTestimonials = async () => {
         `).join('');
 
         dotsContainer.innerHTML = testimonials.map((_, i) => `
-            <button aria-label="Go to slide ${i + 1}" class="w-3 h-3 rounded-full bg-white/20 hover:bg-gold transition-colors ${i === 0 ? 'bg-gold' : ''}" data-index="${i}"></button>
+            <button aria-label="${currentLang === 'fr' ? 'Témoignage' : 'Testimonial'} ${i + 1}" class="w-3 h-3 rounded-full bg-white/20 hover:bg-gold transition-colors ${i === 0 ? 'bg-gold' : ''}" data-index="${i}"></button>
         `).join('');
 
         lucide.createIcons();
@@ -254,7 +242,9 @@ const renderTestimonials = async () => {
     }
 };
 
+let carouselTimer;
 const setupCarousel = (count) => {
+    clearInterval(carouselTimer);
     let currentIndex = 0;
     const track = d.getElementById('testimonial-track');
     const dots = d.querySelectorAll('#testimonial-dots button');
@@ -270,7 +260,9 @@ const setupCarousel = (count) => {
     };
 
     dots.forEach(dot => dot.addEventListener('click', () => updateSlide(parseInt(dot.dataset.index))));
-    setInterval(() => updateSlide((currentIndex + 1) % count), 5000);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        carouselTimer = setInterval(() => updateSlide((currentIndex + 1) % count), 5000);
+    }
 };
 
 const setupInteractions = () => {
@@ -309,6 +301,7 @@ const lazyLoadImages = () => {
 };
 
 const initGSAP = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     gsap.registerPlugin(ScrollTrigger);
     gsap.to('.parallax-bg', {
         yPercent: 30,
