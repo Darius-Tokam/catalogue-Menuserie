@@ -104,7 +104,7 @@
     },
     {
       "source": "/project.html",
-      "destination": "https://carefree-heart-production-ec3a.up.railway.app/project.html"
+      "destination": "/api/project"
     },
     {
       "source": "/ebeniste-yaounde-devis",
