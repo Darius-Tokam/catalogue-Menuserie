@@ -20,7 +20,7 @@ export const fcfa = (n) =>
     `${Math.round(n / 10000) * 10000}`.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
 
 export function initLandingConfigurateur({
-    fields, defaults = {}, price, recap,
+    fields, defaults = {}, price, recap, details,
     projectType = 'interior', leadLabel = 'Configurateur', waIntro,
 }) {
     const state = { ...defaults };
@@ -29,6 +29,19 @@ export function initLandingConfigurateur({
     const total = fields.length;
     let step = 1;
     let estimate = null;
+    const clearShare = () => {
+        const wa = d.getElementById('k-wa');
+        wa.removeAttribute('href');
+        wa.classList.add('hidden');
+        wa.classList.remove('flex');
+    };
+    if (details) d.getElementById('k-form').addEventListener('input', clearShare);
+    const invalidate = () => {
+        if (!details || !estimate) return;
+        estimate = null;
+        clearShare();
+        d.getElementById('k-result').classList.add('hidden');
+    };
 
     const renderStep = () => {
         d.querySelectorAll('.step').forEach((el) => {
@@ -57,6 +70,7 @@ export function initLandingConfigurateur({
 
     d.querySelectorAll('.opt').forEach((btn) => {
         btn.addEventListener('click', () => {
+            invalidate();
             const { field, value } = btn.dataset;
             state[field] = value;
             btn.closest('.step').querySelectorAll(`.opt[data-field="${field}"]`)
@@ -68,11 +82,11 @@ export function initLandingConfigurateur({
     // Champs libres optionnels (ville, finition...) : id `k-<champ>`.
     Object.keys(defaults).forEach((champ) => {
         const el = d.getElementById(`k-${champ}`);
-        if (el) el.addEventListener('change', () => { state[champ] = el.value; });
+        if (el) el.addEventListener('change', () => { invalidate(); state[champ] = el.value; });
     });
 
     d.getElementById('k-prev').addEventListener('click', () => {
-        if (step > 1) { step -= 1; renderStep(); }
+        if (step > 1) { invalidate(); step -= 1; renderStep(); }
     });
 
     d.getElementById('k-next').addEventListener('click', () => {
@@ -102,8 +116,10 @@ export function initLandingConfigurateur({
             return;
         }
 
+        const extra = details ? details() : '';
+        if (extra === null || (details && !estimate)) return;
         const est = estimate || compute();
-        const resume = `${est.recap}\nEstimation : ${est.range}\nNom : ${nom}`;
+        const resume = `${est.recap}${extra}\nEstimation : ${est.range}\nNom : ${nom}`;
         const wa = d.getElementById('k-wa');
         wa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`${waIntro}\n${resume}`)}`;
         wa.classList.remove('hidden');
@@ -119,13 +135,14 @@ export function initLandingConfigurateur({
                 email,
                 phone: whatsapp,
                 project_type: projectType,
-                description: `${est.recap}. Estimation : ${est.range}.`,
+                description: `${est.recap}${extra}. Estimation : ${est.range}.`,
                 files: [],
                 gdpr_consent: true,
             });
             btn.textContent = 'Demande envoyée ✓';
         } catch (err) {
-            console.error('Lead submit error:', err);
+            errorEl.textContent = "Envoi non confirmé. Vérifiez votre connexion ou utilisez le lien WhatsApp ci-dessous.";
+            errorEl.classList.remove('hidden');
             btn.disabled = false;
             btn.textContent = 'Recevoir mon récapitulatif';
         }
