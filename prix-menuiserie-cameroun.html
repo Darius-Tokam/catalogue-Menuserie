@@ -89,13 +89,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = { theme: { extend: {
-            colors: { oak: '#8B4513', walnut: '#3E2723', maple: '#F5DEB3', offwhite: '#FAF9F6', forest: '#2F5233', gold: '#D4AF37', 'gold-contrast': '#C19F2E' },
-            fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['"Lato"', 'sans-serif'] }
-        } } }
-    </script>
+    <link rel="stylesheet" href="/catalogue.css">
     <link rel="stylesheet" href="/styles.css">
     <style>
         /* Animations sûres : le masquage (.reveal-ready) est ajouté par JS.
@@ -138,6 +132,10 @@
 
         <!-- MÉCANISME : simulateur de prix -->
         <section id="simulateur" class="py-20 bg-maple/20">
+            <noscript>
+                <style>#simulateur > div { display: none; }</style>
+                <p class="mx-auto max-w-xl px-6 text-walnut">Activez JavaScript pour obtenir une estimation interactive. Vous pouvez aussi <a class="underline text-oak" href="#faq">consulter les prix et les réponses aux questions fréquentes</a>.</p>
+            </noscript>
             <div class="container mx-auto px-6 max-w-3xl">
                 <div class="text-center mb-10">
                     <h2 class="font-serif text-3xl md:text-4xl font-bold text-walnut mb-3">Combien va coûter votre projet ?</h2>
@@ -197,6 +195,10 @@
                         <p class="text-sm text-walnut/60 uppercase tracking-widest mb-1">Fourchette estimée</p>
                         <p id="c-range" class="font-serif text-3xl md:text-4xl text-oak font-bold mb-2"></p>
                         <p id="c-detail" class="text-walnut/60 text-sm"></p>
+                        <div id="c-porte" class="hidden mt-4">
+                            <p class="text-sm text-walnut/80">Cette fourchette ne tient pas compte du bâti ni de la pose.</p>
+                            <a href="/porte-bois-massif-cameroun#configurateur" class="inline-flex items-center justify-center min-h-12 px-4 py-3 mt-3 rounded-sm bg-forest text-white font-medium hover:brightness-110 focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 active:scale-[0.97] motion-safe:transition-transform">Estimer ma porte avec ou sans pose</a>
+                        </div>
                     </div>
                 </div>
 
@@ -262,6 +264,7 @@
                 <h2 class="font-serif text-3xl font-bold text-walnut mb-4">Menuiserie Cameroun prix : combien pour une porte, un placard, une cuisine ?</h2>
                 <p class="text-walnut/80 leading-relaxed mb-4">Voici des repères réels pour le marché camerounais, en francs CFA. Ces montants sont des fourchettes de départ : le simulateur les ajuste selon vos choix précis.</p>
                 <h3 class="font-serif text-xl font-bold text-walnut mb-2">Portes en bois massif</h3>
+                <p class="text-walnut/80 leading-relaxed mb-4">Pour une porte intérieure, une entrée ou un double battant, utilisez le <a class="text-oak underline focus-visible:ring-2 focus-visible:ring-oak active:text-walnut" href="/porte-bois-massif-cameroun#configurateur">configurateur de porte sur mesure</a>. Vous pourrez préciser les dimensions de l’ouverture et choisir si le menuisier doit aussi fournir le cadre et poser la porte.</p>
                 <p class="text-walnut/80 leading-relaxed mb-4">Une porte sur mesure démarre autour de 90 000 FCFA et grimpe au-delà de 350 000 FCFA pour une grande porte en iroko ou en bibolo, finitions soignées comprises.</p>
                 <h3 class="font-serif text-xl font-bold text-walnut mb-2">Placards et dressings</h3>
                 <p class="text-walnut/80 leading-relaxed mb-4">Un placard va de 200 000 à 800 000 FCFA selon la taille et le nombre de portes. Un dressing complet en bois noble se situe dans le haut de cette fourchette.</p>

@@ -31,7 +31,26 @@ const recap = (s) => `Porte ${LABELS[s.type]} ${LABELS[s.style]} en ${LABELS[s.e
 document.addEventListener('DOMContentLoaded', () => {
     initComponents('home');
     if (window.lucide) window.lucide.createIcons();
+    const mesures = ['largeur','hauteur'].map((key) => document.getElementById('k-' + key));
+    const error = document.getElementById('mesure-erreur');
+    for (const input of mesures) input.addEventListener('input', () => {
+        error.textContent = '';
+        mesures.forEach((el) => el.removeAttribute('aria-invalid'));
+    });
+    function dimensions() {
+        const valeurs = mesures.map((el) => el.value.trim().replace(',', '.'));
+        if (valeurs.every((v) => !v)) return '';
+        const invalid = valeurs.findIndex((v) => !/^\d+(?:\.\d{1,2})?$/.test(v) || Number(v) <= 0);
+        if (invalid !== -1) {
+            error.textContent = 'Entrez la largeur et la hauteur en cm, avec deux décimales au maximum, ou laissez les deux champs vides.';
+            mesures[invalid].setAttribute('aria-invalid', 'true');
+            mesures[invalid].focus();
+            return null;
+        }
+        return '. Ouverture (largeur × hauteur) ' + valeurs.map((v) => v.replace('.', ',')).join(' × ') + ' cm';
+    }
     initLandingConfigurateur({
+        details: dimensions,
         fields: ['type', 'style', 'essence'],
         defaults: { ville: 'yaounde', pose: 'fourniture' },
         price: prix,

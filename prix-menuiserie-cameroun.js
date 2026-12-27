@@ -64,8 +64,21 @@ const setupCalculator = () => {
     const btn = d.getElementById('c-calc');
     if (!btn) return;
 
+    const clearEstimate = () => {
+        lastEstimate = null;
+        for (const id of ['c-result', 'c-lead', 'l-wa', 'l-error']) {
+            d.getElementById(id).classList.add('hidden');
+        }
+        const wa = d.getElementById('l-wa');
+        wa.classList.remove('flex');
+        wa.removeAttribute('href');
+    };
+    for (const id of ['c-type', 'c-taille', 'c-essence', 'c-ville']) {
+        d.getElementById(id).addEventListener('change', clearEstimate);
+    }
     btn.addEventListener('click', () => {
         const est = compute();
+        d.getElementById('c-porte').classList.toggle('hidden', est.type !== 'porte');
         d.getElementById('c-range').textContent = est.range;
         d.getElementById('c-detail').textContent = est.detail;
         d.getElementById('c-result').classList.remove('hidden');
@@ -90,7 +103,7 @@ const setupCalculator = () => {
             return;
         }
 
-        const est = lastEstimate || compute();
+        const est = compute();
         const summary = `Estimation menuiserie : ${est.detail}\nFourchette : ${est.range}\nNom : ${nom}`;
         const waLink = d.getElementById('l-wa');
         waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Bonjour DKBOIS, je souhaite un devis de menuiserie.\n' + summary)}`;
@@ -113,7 +126,8 @@ const setupCalculator = () => {
             });
             submitBtn.textContent = 'Demande envoyée ✓';
         } catch (err) {
-            console.error('Lead submit error:', err);
+            errorEl.textContent = "Envoi non confirmé. Vérifiez votre connexion ou utilisez le lien WhatsApp ci-dessous.";
+            errorEl.classList.remove('hidden');
             submitBtn.disabled = false;
             submitBtn.textContent = 'Recevoir mon devis détaillé';
         }
